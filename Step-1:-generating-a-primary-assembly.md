@@ -20,13 +20,36 @@ The first step of PhaseGrass generates a primary assembly for the heterozygous d
 
 # Run
 
-* Run Hifiasm to generate the primary assembly
+* Run Hifiasm to generate the primary assembly with PacBio HiFi data. 
 
     ```
-    # use -l0 to generate primary ctg assembly and use -u 0 to reduce chimeric contigs
-    hifiasm -o sikem.asm -t 60 -l0 -u 0 all_hifi.fastq.gz
+    # use -l0 to generate primary ctg assembly and use -u 0 to reduce the number of chimeric contigs
+    # replace 'sample' with your real sample name
+    hifiasm -o sample.asm -t 60 -l0 -u 0 sample_all_hifi.fastq.gz
     
     # generate a fasta file for ctg and utg assembly
-    awk '/^S/{print ">"$2;print $3}' sikem.asm.bp.p_ctg.gfa > sikem.asm.p_ctg.fasta
-    awk '/^S/{print ">"$2;print $3}' sikem.asm.bp.p_utg.gfa > sikem.asm.p_utg.fasta
+    awk '/^S/{print ">"$2;print $3}' sample.asm.bp.p_ctg.gfa > sample.asm.p_ctg.fasta
+    awk '/^S/{print ">"$2;print $3}' sample.asm.bp.p_utg.gfa > sample.asm.p_utg.fasta
+    ```
+
+*  Run NextDenovo to generate the primary assembly with ONT data
+    
+    * Please follow the tutorial dto run NextDenovo, https://nextdenovo.readthedocs.io/en/latest/TEST1.html
+    
+    ```
+    # first create a folder for the assembly (replace the folder name with your real sample name)
+    mkdir Sample
+
+    # copy ONT data to the Sample folder
+    cp path/sample_all_ont.fastq.gz path/Sample/
+
+    # change to the Sample folder and make the input.fofn file for NextDenovo
+    cd path/Sample/
+    ls sample_all_ont.fastq.gz > input.fofn
+
+    # edit the run.cfg file
+    # Please refer to the tutorial of NextDenovo, https://nextdenovo.readthedocs.io/en/latest/TEST1.html
+
+    # run NextDenovo
+    path/nextDenovo run.cfg
     ```
