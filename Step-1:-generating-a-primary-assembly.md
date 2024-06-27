@@ -48,7 +48,11 @@ The first step of PhaseGrass generates a primary assembly for the heterozygous d
     ls sample_all_ont.fastq.gz > input.fofn
 
     # edit the run.cfg file
-    # Please refer to the tutorial of NextDenovo, https://nextdenovo.readthedocs.io/en/latest/TEST1.html
+    # Please refer to the tutorial and FAQ of NextDenovo
+      https://nextdenovo.readthedocs.io/en/latest/TEST1.html
+      https://nextdenovo.readthedocs.io/en/latest/FAQ.html
+    # please see an example of run.ctg
+      https://github.com/Yutang-ETH/PhaseGrass/blob/main/NextDenovo/run.cfg
 
     # run NextDenovo
     path/nextDenovo run.cfg
