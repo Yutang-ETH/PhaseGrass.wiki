@@ -52,7 +52,7 @@ The first step of PhaseGrass generates a primary assembly for the heterozygous d
     # https://nextdenovo.readthedocs.io/en/latest/TEST1.html
     # https://nextdenovo.readthedocs.io/en/latest/FAQ.html
     # please see an example of run.ctg
-      https://github.com/Yutang-ETH/PhaseGrass/blob/main/NextDenovo/run.cfg
+    # https://github.com/Yutang-ETH/PhaseGrass/blob/main/NextDenovo/run.cfg
 
     # run NextDenovo
     path/nextDenovo run.cfg
