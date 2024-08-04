@@ -25,6 +25,7 @@ The first step of PhaseGrass generates a primary assembly for the heterozygous d
 
     ```
     # use -l0 to generate primary ctg assembly and use -u 0 to reduce the number of chimeric contigs
+    # based on our experience in repeat-rich forage grass genomes, -u 0 could reduce the number of chimeric contigs extensively
     # replace 'sample' with your real sample name
     hifiasm -o sample.asm -t 60 -l0 -u 0 sample_all_hifi.fastq.gz
     
