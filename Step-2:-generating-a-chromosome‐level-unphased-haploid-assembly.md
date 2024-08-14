@@ -18,3 +18,34 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
     `conda install --name PurgeGrass --file spec-file.txt`
 
 # Run
+* To run PurgeGrass, please try following steps:
+
+    First run purge haplotigs, please see here an example, https://github.com/Yutang-ETH/PhaseGrass/blob/main/PurgeGrass/PURGEHAP.sh
+
+    For more instructions on purge haplotigs, please see, https://bitbucket.org/mroachawri/purge_haplotigs/src/master/
+
+    Second, run BUSCO, please see here an example, https://github.com/Yutang-ETH/PhaseGrass/blob/main/PurgeGrass/BUSCO.sh
+
+    Third, run PurgeGrass with the results from purge haplotigs and BUSCO
+
+    `# Clone the PhaseGrass repo to a local folder`
+
+    `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
+
+    `# make a new folder, for example purge_grass`
+
+    `mkdir purge_grass && cd purge_grass`
+
+    `# copy the PurgeGrass wrapper to purge_grass`
+
+    `cp path/PhaseGrass/PurgeGrass/PurgeGrass.sh ./`
+
+    `# Now run PurgeGrass.sh`
+
+    `./PurgeGrass.sh -a path/asm.fasta -b path/busco.table -f path/asm.fasta.fai -g path/transcript.fasta -m path/MCScanX -p path/curated.contig_associations.log -s path/PhaseGrass/PurgeGrass/scripts -t 24`
+
+    The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is deduplicated haploid primary assembly.
+
+    
+
+  
