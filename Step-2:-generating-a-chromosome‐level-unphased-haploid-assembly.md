@@ -11,11 +11,13 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
 
     `# Create a new environment with the dependencies`
 
-    `conda create --name PurgeGrass --file spec-file.txt`
+    `conda create --name PurgeGrass --file PurgeGrass_spec_file.txt`
 
     `# Install dependencies in an existing environment if you already created the environment`
 
-    `conda install --name PurgeGrass --file spec-file.txt`
+    `conda install --name PurgeGrass --file PurgeGrass_spec_file.txt`
+
+The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you need to follow the instruction described here, https://github.com/wyp1125/MCScanX
 
 # Run
 * To run PurgeGrass, please try following steps:
@@ -28,7 +30,7 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
 
     Third, run PurgeGrass with the results from purge haplotigs and BUSCO
 
-    `# Clone the PhaseGrass repo to a local folder`
+    `# clone the PhaseGrass repo to a local folder`
 
     `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
 
@@ -40,9 +42,11 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
 
     `cp path/PhaseGrass/PurgeGrass/PurgeGrass.sh ./`
 
-    `# Now run PurgeGrass.sh`
+    `# now run PurgeGrass.sh`
 
     `./PurgeGrass.sh -a path/asm.fasta -b path/busco.table -f path/asm.fasta.fai -g path/transcript.fasta -m path/MCScanX -p path/curated.contig_associations.log -s path/PhaseGrass/PurgeGrass/scripts -t 24`
+
+    `# for more details of PurgeGrass.sh, please see the help page, ./PurgeGrass.sh -h`
 
     The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is deduplicated haploid primary assembly.
 
