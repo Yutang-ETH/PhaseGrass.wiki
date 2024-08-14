@@ -19,6 +19,8 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
 
 The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you need to follow the instruction described here, https://github.com/wyp1125/MCScanX
 
+* Tritex is also a pipeline involving many dependencies, please see here, https://tritexassembly.bitbucket.io/. You might be able to create an identical conda environment to mine with the tritex_spec_file.txt provided here, https://github.com/Yutang-ETH/Kyuss-v2.0/tree/main/tritex. However, you still need to manually install Novosort. An alternative to Novosort is SAMTools, please see here, https://bitbucket.org/tritexassembly/tritexassembly.bitbucket.io/src/master/shell/
+
 # Run
 * To run PurgeGrass, please try following steps:
 
