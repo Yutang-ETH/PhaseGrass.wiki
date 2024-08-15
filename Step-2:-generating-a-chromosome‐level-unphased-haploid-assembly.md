@@ -60,4 +60,20 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
 
     `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
 
-    
+    `# now make a new folder for mapping Hi-C data, and make three folders in this new folder`
+
+    `mkdir juice_unphased && cd juice_unphased && mkdir fastq reference restriction_sites`
+
+    `# copy pair-end Hi-C data to the fastq folder, and copy assembly to the reference folder`
+
+    `# The Hi-C data file should be named exactly as Hic_reads_R1.fastq.gz and Hic_reads_R2.fastq.gz`
+
+    `# from the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file JuiceGrass_hap to juice_unphased folder`
+
+    `# open the JuiceGrass_hap file with a text editor, edit the parameters in the file according to the comments, save the file`
+
+    `# run the snakemake pipeline`
+
+    `snakemake -c {number of threads} -p -s JuiceGrass_hap`
+
+The output is the *.hic and *.assembly file in the juice_unphased folder. Load these two files to JuiceBox 1.11.08 for manual curation
