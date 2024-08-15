@@ -77,3 +77,7 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
     `snakemake -c {number of threads} -p -s JuiceGrass_hap`
 
 The output is the *.hic and *.assembly file in the juice_unphased folder. Load these two files to JuiceBox 1.11.08 for manual curation
+
+After manual curation, copy the edited *.assembly file with the manual curation changes to JuiceGrass_hap. From the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file post_JBT_hap JuiceGrass_hap. Open this snakemake file and edit the parameters, then save, close and run.
+
+    `snakemake -c {number of threads} -p -s post_JBT_hap`
