@@ -54,4 +54,10 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
 
 * To run Tritex pipeline, please see the code here, https://github.com/Yutang-ETH/Kyuss-v2.0/tree/main/tritex. For more details, please see Tritex's tutorial, https://tritexassembly.bitbucket.io/    
 
-  
+* To build the Hi-C contact map with JuiceGrass, please follow the below steps:
+
+    `# clone the PhaseGrass repo to a local folder`
+
+    `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
+
+    
