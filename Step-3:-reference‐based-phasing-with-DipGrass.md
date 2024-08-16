@@ -55,4 +55,4 @@ To run DipGrass, please do the following:
     # run the DipGrass snakemake pipeline
     snakemake -c {number of threads} -p -s DipGrass
     
-    # the final VCF with phased SNPs could be found in the whatshap_phase folder in your working directory dip_grass, with the name whatshap_long_read_hic_phased.vcf.gz
+    # the final VCF with phased SNPs can be found in the whatshap_phase folder in your working directory dip_grass, with the name whatshap_long_read_hic_phased.vcf.gz
