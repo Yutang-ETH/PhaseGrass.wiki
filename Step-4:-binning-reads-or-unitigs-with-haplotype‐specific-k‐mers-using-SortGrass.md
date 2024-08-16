@@ -6,7 +6,17 @@ The binning script, classify_by_kmers.py, was taken from https://github.com/esri
 I commented out some lines in the binning script so that it only output the read/unitig names without writing out the reads/unitigs sequence. With the name, reads or unitigs were extracted from their fastq/fasta file. 
 
 # Install
-As [Trio_binning](https://github.com/esrice/trio_binning) requires [kmc](https://github.com/refresh-bio/KMC), I installed kmc in previous [DipGrass](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-3:-reference%E2%80%90based-phasing-with-DipGrass#install) conda environment. In addition, I did the following to install Trio_binning within the DipGrass environment:
+SortGrass requires several dependencies:
+
+Build consensus sequences: BCFTools
+
+K-mer counting and intersection: kmc
+
+Read or unitig classification: Trio_binning
+
+Read or unitig extraction: SeqKit
+
+Of course you could make a new conda environment to install all the dependencies, but what I did was that I installed kmc in previous [DipGrass](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-3:-reference%E2%80%90based-phasing-with-DipGrass#install) conda environment. So if you have already installed the DipGrass environment, you don't need to install kmc again. In addition, do the following to install Trio_binning within the DipGrass environment:
 
 ```
 git clone https://github.com/esrice/trio_binning.git
@@ -30,12 +40,22 @@ mkdir sort_grass && cd sort_grass && mkdir asm phase seq
 
 # copy long reads or unitigs to the seq folder
 
-# from the SortGrass folder in the PhaseGrass repo, copy the snakemake file SortGrass_reads or SortGrass_unitigs and the python script classify_by_kmers.py to sort_grass folder
+# from the SortGrass folder in the PhaseGrass repo, copy the snakemake file SortGrass_reads (if binning long reads) or SortGrass_unitigs (if binning uinitigs) and the python script classify_by_kmers.py to sort_grass folder
 
-# open the DipGrass file with a text editor, edit the parameters in the file according to the comments, save the file
+# open whichever SortGrass file with a text editor, edit the parameters in the file according to the comments, save the file
 
-# run the DipGrass snakemake pipeline
-snakemake -c {number of threads} -p -s DipGrass
+# run the SortGrass snakemake pipeline to bin long reads
+snakemake -c {number of threads} -p -s DipGrass_reads
 
-# the final VCF with phased SNPs can be found in the whatshap_phase folder in your working directory dip_grass, with the name whatshap_long_read_hic_phased.vcf.gz
+# run the SortGrass snakemake pipeline to bin unitigs
+snakemake -c {number of threads} -p -s DipGrass_unitigs
+
+# the binned sequences as well as a sequence statistics file are store in folder binned_seq in sort_grass
+# A.fast[aq], B.fast[aq] and U.fast[aq] represent hap1, hap2 and unassigned reads or unitigs, respectively
+
+# there is another folder called hap, which contains *_h1.fast[aq].gz and *_h2.fast[aq].gz
+# *_h1.fast[aq].gz is the concatenation of A.fast[aq] and U.fast[aq] 
+# *_h2.fast[aq].gz is the concatenation of B.fast[aq] and U.fast[aq]
+
+# I let the users decided how to use the binned file, but for your convenience, I generated *_h1.fast[aq].gz and *_h2.fast[aq].gz
 ```
