@@ -4,7 +4,7 @@ This step is only intended for the binned ONT reads. After read binning by SortG
 # Install
 For installing NextDenovo, please see [step 1](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-1:-generating-a-primary-assembly#install)
 
-For installing NextPolishing and Hapo-G, please try this the conda dependency list file store here, https://github.com/Yutang-ETH/PhaseGrass/tree/main/PolishGrass. Please do the following command to install the dependencies:
+For installing NextPolishing and Hapo-G, please try this conda dependency list file stored here, https://github.com/Yutang-ETH/PhaseGrass/tree/main/PolishGrass. Please do the following command to install the dependencies:
 
 `conda create --name PolishGrass --file PolishGrass_spec_file.txt` 
 
