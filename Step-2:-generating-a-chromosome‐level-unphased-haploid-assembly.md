@@ -21,6 +21,8 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
 
 * Tritex is also a pipeline involving many dependencies, please see here, https://tritexassembly.bitbucket.io/. You might be able to create an identical conda environment as mine with the tritex_spec_file.txt provided here, https://github.com/Yutang-ETH/Kyuss-v2.0/tree/main/tritex. However, you still need to manually install Novosort. An alternative to Novosort is SAMTools, please see here, https://bitbucket.org/tritexassembly/tritexassembly.bitbucket.io/src/master/shell/
 
+* JuiceGrass runs juicer pipeline, so BWA aligner and SAMTools need to be installed. You can create a new conda environment and install BWA and SAMTools using conda.
+
 # Run
 * To run PurgeGrass, please try following steps:
 
