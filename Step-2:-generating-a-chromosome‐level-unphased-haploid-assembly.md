@@ -9,13 +9,13 @@ The second step of PhaseGrass is to generate a chromosome-level unphased haploid
 # Install
 * PurgeGrass is a bash wrapper taking all-by-all alignment from Purge Haplotigs, micro-synteny between contigs built by MCScanX and BUSCO genes from BUSCO to generate a deduplicated haploid primary assembly. The wrapper requires several dependencies, including GMAP, gffread, python3, biopython, Diamond, MCScanX, GNU parallel, seqtk, NUCMER and R. You could install each dependency manually, or you could build an identical conda environment with all the dependencies using PurgeGrass_spec_file.txt stored here, https://github.com/Yutang-ETH/PhaseGrass/tree/main/PurgeGrass. Please try one of the two following commands:
 
-    `# Create a new environment with the dependencies`
+    ```
+    # Create a new environment with the dependencies
+    conda create --name PurgeGrass --file PurgeGrass_spec_file.txt
 
-    `conda create --name PurgeGrass --file PurgeGrass_spec_file.txt`
-
-    `# Install dependencies in an existing environment if you already created the environment`
-
-    `conda install --name PurgeGrass --file PurgeGrass_spec_file.txt`
+    # Install dependencies in an existing environment if you already created the environment
+    conda install --name PurgeGrass --file PurgeGrass_spec_file.txt
+    ```
 
 The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you need to follow the instruction described here, https://github.com/wyp1125/MCScanX
 
@@ -34,54 +34,51 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
 
     Third, run PurgeGrass with the results from purge haplotigs and BUSCO
 
-    `# clone the PhaseGrass repo to a local folder`
+    ```
+    # clone the PhaseGrass repo to a local folder
+    git clone https://github.com/Yutang-ETH/PhaseGrass.git
 
-    `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
+    # make a new folder, for example purge_grass
+    mkdir purge_grass && cd purge_grass
 
-    `# make a new folder, for example purge_grass`
+    # copy the PurgeGrass wrapper to purge_grass
+    cp path/PhaseGrass/PurgeGrass/PurgeGrass.sh ./
 
-    `mkdir purge_grass && cd purge_grass`
+    # now run PurgeGrass.sh
+    ./PurgeGrass.sh -a path/asm.fasta -b path/busco.table -f path/asm.fasta.fai -g path/transcript.fasta -m path/MCScanX -p path/curated.contig_associations.log -s path/PhaseGrass/PurgeGrass/scripts -t 24
 
-    `# copy the PurgeGrass wrapper to purge_grass`
-
-    `cp path/PhaseGrass/PurgeGrass/PurgeGrass.sh ./`
-
-    `# now run PurgeGrass.sh`
-
-    `./PurgeGrass.sh -a path/asm.fasta -b path/busco.table -f path/asm.fasta.fai -g path/transcript.fasta -m path/MCScanX -p path/curated.contig_associations.log -s path/PhaseGrass/PurgeGrass/scripts -t 24`
-
-    `# for more details of PurgeGrass.sh, please see the help page, ./PurgeGrass.sh -h`
-
-    The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is deduplicated haploid primary assembly.
+    # for more details of PurgeGrass.sh, please see the help page, ./PurgeGrass.sh -h
+    ```
+   
+The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is deduplicated haploid primary assembly.
 
 * To run Tritex pipeline, please see the code here, https://github.com/Yutang-ETH/Kyuss-v2.0/tree/main/tritex. For more details, please see Tritex's tutorial, https://tritexassembly.bitbucket.io/    
 
 * To build the Hi-C contact map with JuiceGrass, please follow the below steps:
 
-    `# clone the PhaseGrass repo to a local folder`
+    ```    
+    # clone the PhaseGrass repo to a local folder
+    git clone https://github.com/Yutang-ETH/PhaseGrass.git
 
-    `git clone https://github.com/Yutang-ETH/PhaseGrass.git`
+    # now make a new folder for mapping Hi-C data, and make three folders in this new folder
+    mkdir juice_unphased && cd juice_unphased && mkdir fastq reference restriction_sites
 
-    `# now make a new folder for mapping Hi-C data, and make three folders in this new folder`
+    # copy pair-end Hi-C data to the fastq folder, and copy assembly to the reference folder
 
-    `mkdir juice_unphased && cd juice_unphased && mkdir fastq reference restriction_sites`
+    # The Hi-C data file should be named exactly as Hic_reads_R1.fastq.gz and Hic_reads_R2.fastq.gz
 
-    `# copy pair-end Hi-C data to the fastq folder, and copy assembly to the reference folder`
+    # from the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file JuiceGrass_hap to juice_unphased folder
 
-    `# The Hi-C data file should be named exactly as Hic_reads_R1.fastq.gz and Hic_reads_R2.fastq.gz`
+    # open the JuiceGrass_hap file with a text editor, edit the parameters in the file according to the comments, save the file
 
-    `# from the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file JuiceGrass_hap to juice_unphased folder`
-
-    `# open the JuiceGrass_hap file with a text editor, edit the parameters in the file according to the comments, save the file`
-
-    `# run the snakemake pipeline`
-
-    `snakemake -c {number of threads} -p -s JuiceGrass_hap`
+    # run the snakemake pipeline
+    snakemake -c {number of threads} -p -s JuiceGrass_hap
+    ```
 
 The output is the *.hic and *.assembly file in the juice_unphased folder. Load these two files to JuiceBox 1.11.08 for manual curation
 
 After manual curation, copy the edited *.assembly file to juice_unphased. From the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file post_JBT_hap to juice_unphased. Open this snakemake file and edit the parameters, then save, close and run.
 
-    `snakemake -c {number of threads} -p -s post_JBT_hap`
-
+    snakemake -c {number of threads} -p -s post_JBT_hap
+    
 You will see the final assembly in the juice_unphased folder, with the name you specified in the post_JBT_hap file
