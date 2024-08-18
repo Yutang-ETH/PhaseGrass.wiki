@@ -52,3 +52,31 @@ To run ScaffoldGrass, please so the following:
     
     # the final chromosome-level haplotype assemblies can be found here, scaffold_grass/ragtag_h?/ragtag.scaffold.renamed.fasta
     # a diploid assembly which is the concatenation of the two chromosome-level haplomes can be found here, scaffold_grass/dip/sample_dip.fasta 
+
+* To build the diploid Hi-C contact map with JuiceGrass, please follow the below steps:
+
+    ```    
+    # clone the PhaseGrass repo to a local folder
+    git clone https://github.com/Yutang-ETH/PhaseGrass.git
+
+    # now make a new folder for mapping Hi-C data, and make three folders in this new folder
+    mkdir juice_dip && cd juice_dip && mkdir fastq reference restriction_sites
+
+    # copy pair-end Hi-C data to the fastq folder, and copy assembly to the reference folder
+    # The Hi-C data file should be named exactly as Hic_reads_R1.fastq.gz and Hic_reads_R2.fastq.gz
+
+    # from the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file JuiceGrass_dip to juice_dip folder
+
+    # open the JuiceGrass_dip file with a text editor, edit the parameters in the file according to the comments, save the file
+
+    # run the snakemake pipeline
+    snakemake -c {number of threads} -p -s JuiceGrass_dip
+    ```
+
+The output is the *.hic and *.assembly file in the juice_dip folder. Load these two files to JuiceBox 1.11.08 for manual curation
+
+After manual curation, copy the edited *.assembly file to juice_unphased. From the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file post_JBT_hap to juice_unphased. Open this snakemake file and edit the parameters, then save, close and run.
+
+    snakemake -c {number of threads} -p -s post_JBT_hap
+    
+You will see the final assembly in the juice_unphased folder, with the name you specified in the post_JBT_hap file
