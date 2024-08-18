@@ -1,6 +1,8 @@
 # Overview
 Step 6 includes two parts: 1) scaffolding, 2) manual curation. To scaffold each haplotype assembly (haplome) from the last step (for binned ONT reads, the last step is step 5, and for HiFi reads, the last step is step 4). I developed ScaffoldGrass snakemake pipeline, which first conducts Hi-C scaffolding using YaHS for each haplome, then anchor the resulting scaffolds to chromosomes using RagTag2 with the unphased haploid assembly as the backbone. Once pseudo-chromosomes constructed, the two haplomes are concatenated to a diploid assembly to build a diploid Hi-C contact map for manual curation. The advantage of this diploid Hi-C contact map is that phase switches between haplomes could be observed and corrected. Meanwhile, haplotype-specific variations (inversions) could also be observed. However, if the sequence divergence is not high enough between haplotypes, then a Hi-C contact map should be built for each haplome, and manual curation should be done separately.  
 
+ScaffoldGrass first applies Hi-C scaffolding and then applies reference-assisted scaffolding instead of just applying reference-assisted scaffolding because I would like to link more small segments first and then ensure that they could be better mapped to the reference. However, if your contig/unitig assembly is already quite contiguous, let's say, contig/unitig n90 > 1 Mb, probably, you could just do reference-assisted scaffolding. The more scaffolding you do, the more error you might introduce to the resulting scaffolds!!! We should always do manual check with a Hi-C contact map in the end. 
+
 # Install
 
 # Run
