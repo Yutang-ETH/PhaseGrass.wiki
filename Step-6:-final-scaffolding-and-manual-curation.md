@@ -4,7 +4,7 @@ Step 6 includes two parts: 1) scaffolding, 2) manual curation. To scaffold each 
 ScaffoldGrass first applies Hi-C scaffolding and then applies reference-assisted scaffolding instead of just applying reference-assisted scaffolding because I would like to link more small segments first and then ensure that they could be better mapped to the reference. However, if your contig/unitig assembly is already quite contiguous, let's say, contig/unitig n90 > 1 Mb, probably, you could just do reference-assisted scaffolding. The more scaffolding you do, the more error you might introduce to the resulting scaffolds!!! We should always do manual check with a Hi-C contact map in the end. 
 
 # Install
-ScaffoldGrass requries following dependencies:
+* ScaffoldGrass requries following dependencies:
 
 Hi-C mapping: BWA MEM
 
@@ -24,6 +24,9 @@ You can make a new conda environment to manually install all the dependencies, y
 # Create a new environment with the dependencies
 conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
 ```
+
+* JuiceGrass requries BWA, SAMTools and SeqKit, simply you could run JuiceGrass within the ScaffoldGrass environment as these dependencies are installed there. In addition, you also need to specify the path to the juicer.sh and 3d-DNA scripts. These files can be found in the JuiceGrass/juicer folder in PhaseGrass repo, if you have cloned the repo to your local folder. 
+
 # Run
 To run ScaffoldGrass, please so the following:
 
@@ -75,8 +78,8 @@ To run ScaffoldGrass, please so the following:
 
 The output is the *.hic and *.assembly file in the juice_dip folder. Load these two files to JuiceBox 1.11.08 for manual curation
 
-After manual curation, copy the edited *.assembly file to juice_unphased. From the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file post_JBT_hap to juice_unphased. Open this snakemake file and edit the parameters, then save, close and run.
+After manual curation, copy the edited *.assembly file to juice_dip. From the JuiceGrass folder in the PhaseGrass repo, copy the snakemake file post_JBT_dip to juice_dip. Open this snakemake file and edit the parameters, then save, close and run.
 
-    snakemake -c {number of threads} -p -s post_JBT_hap
+    snakemake -c {number of threads} -p -s post_JBT_dip
     
-You will see the final assembly in the juice_unphased folder, with the name you specified in the post_JBT_hap file
+You will see the final assemblies, h1.FINAL.fasta and h2.FINAL.fasta in the juice_dip folder. 
