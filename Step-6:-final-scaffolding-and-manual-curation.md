@@ -1,1 +1,6 @@
-Generating the final haplotype-resolved diploid assembly
+# Overview
+Step 6 includes two parts: 1) scaffolding, 2) manual curation. To scaffold each haplotype assembly (haplome) from the last step (for binned ONT reads, the last step is step 5, and for HiFi reads, the last step is step 4). I developed ScaffoldGrass snakemake pipeline, which first conducts Hi-C scaffolding using YaHS for each haplome, then anchor the resulting scaffolds to chromosomes using RagTag2 with the unphased haploid assembly as the backbone. Once pseudo-chromosomes constructed, the two haplomes are concatenated to a diploid assembly to build a diploid Hi-C contact map for manual curation. The advantage of this diploid Hi-C contact map is that phase switches between haplomes could be observed and corrected. Meanwhile, haplotype-specific variations (inversions) could also be observed. However, if the sequence divergence is not high enough between haplotypes, then a Hi-C contact map should be built for each haplome, and manual curation should be done separately.  
+
+# Install
+
+# Run
