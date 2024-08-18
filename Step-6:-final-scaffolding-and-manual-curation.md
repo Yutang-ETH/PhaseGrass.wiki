@@ -28,7 +28,7 @@ conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
 * JuiceGrass requries BWA, SAMTools and SeqKit, simply you could run JuiceGrass within the ScaffoldGrass environment as these dependencies are installed there. In addition, you also need to specify the path to the juicer.sh and 3d-DNA scripts. These files can be found in the PhaseGrass/juicer folder in PhaseGrass repo, if you have cloned the repo to your local folder. 
 
 # Run
-To run ScaffoldGrass, please so the following:
+* To run ScaffoldGrass, please so the following:
 
     # clone the PhaseGrass repo to a local folder
     git clone https://github.com/Yutang-ETH/PhaseGrass.git
