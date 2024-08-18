@@ -30,6 +30,7 @@ conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
 # Run
 * To run ScaffoldGrass, please so the following:
 
+    ```
     # clone the PhaseGrass repo to a local folder
     git clone https://github.com/Yutang-ETH/PhaseGrass.git
 
@@ -55,6 +56,7 @@ conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
     
     # the final chromosome-level haplotype assemblies can be found here, scaffold_grass/ragtag_h?/ragtag.scaffold.renamed.fasta
     # a diploid assembly which is the concatenation of the two chromosome-level haplomes can be found here, scaffold_grass/dip/sample_dip.fasta 
+    ```
 
 * To build the diploid Hi-C contact map with JuiceGrass, please follow the below steps:
 
