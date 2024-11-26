@@ -28,7 +28,7 @@ conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
 * JuiceGrass requries BWA, SAMTools and SeqKit, simply you could run JuiceGrass within the ScaffoldGrass environment as these dependencies are installed there. In addition, you also need to specify the path to the juicer.sh and 3d-DNA scripts. These files can be found in the PhaseGrass/juicer folder in PhaseGrass repo, if you have cloned the repo to your local folder. 
 
 # Run
-* To run ScaffoldGrass, please so the following:
+* To run ScaffoldGrass, please do the following:
 
     ```
     # clone the PhaseGrass repo to a local folder
@@ -58,7 +58,7 @@ conda create --name ScaffoldGrass --file ScaffoldGrass_spec_file.txt
     # a diploid assembly which is the concatenation of the two chromosome-level haplomes can be found here, scaffold_grass/dip/sample_dip.fasta 
     ```
 
-* To build the diploid Hi-C contact map with JuiceGrass, please follow the below steps:
+* To build the diploid Hi-C contact map with JuiceGrass, please follow below steps:
 
     ```    
     # clone the PhaseGrass repo to a local folder
