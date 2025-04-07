@@ -2,7 +2,7 @@
 The second step of PhaseGrass is to generate a chromosome-level unphased haploid assembly for the next step, reference-based phasing.
 * First, redundant haplotigs should be removed from the primary contig assembly generated with either ONT or PacBio HiFi data from step 1. To do this, we use PurgeGrass.
 
-* After haplotig purging, the deduplicated assembly needs to be scaffolded to chromosome-level. We use Tritex pipeline to scaffold contigs to chromosomes.
+* After haplotig purging, the deduplicated assembly needs to be scaffolded to chromosome-level. We use Tritex pipeline to scaffold contigs to chromosomes because we found Tritex worked well for large chromosomes in our grasses. We have tried SALSA2 and AllHiC, but they did not return good results for our grasses (no offense here). For smaller chromosomes or based on your own experience, you can use any scaffolding pipelines you found helpful. You could also try our [ScaffoldGrass](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-6:-final-scaffolding-and-manual-curation) pipeline if you have a chromosome-level reference genome. The goal here is just to generate a chromosome-level assembly. 
 
 * Finally, after scaffolding, manual curation based on the Hi-C contact map is necessary to make sure the pseudo-chromosomes are structurally correct. We use JuiceGrass to align Hi-C and build Hi-C contact map.
 
