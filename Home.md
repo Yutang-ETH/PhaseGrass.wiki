@@ -2,6 +2,8 @@ Welcome to PhaseGrass wiki.
 
 This wiki serves as the documentation of PhaseGrass, describing how to run each step of PhaseGrass workflow.
 
+If you have a haploid assembly of your diploid genome and just want to apply reference-based phasing, please start from step 3, DipGrass. If you need to build a haploid assembly for reference-based phasing, then please refer to step 1. You may also rely on your own pipeline to generate a chromosome-level haploid assembly. The core of this workflow is step 3 and 4, reference-based phasing and haplotype-specific k-mer-based sequence binning. 
+
 * [Step 1: generating a primary assembly](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-1:-generating-a-primary-assembly)
 * [Step 2: generating a chromosome‐level unphased haploid assembly](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-2:-generating-a-chromosome%E2%80%90level-unphased-haploid-assembly)
 * [Step 3: reference‐based phasing with DipGrass](https://github.com/Yutang-ETH/PhaseGrass/wiki/Step-3:-reference%E2%80%90based-phasing-with-DipGrass)
