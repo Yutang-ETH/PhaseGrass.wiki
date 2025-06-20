@@ -45,10 +45,10 @@ mkdir sort_grass && cd sort_grass && mkdir asm phase seq
 # open whichever SortGrass file with a text editor, edit the parameters in the file according to the comments, save the file
 
 # run the SortGrass snakemake pipeline to bin long reads
-snakemake -c {number of threads} -p -s DipGrass_reads
+snakemake -c {number of threads} -p -s SortGrass_reads
 
 # run the SortGrass snakemake pipeline to bin unitigs
-snakemake -c {number of threads} -p -s DipGrass_unitigs
+snakemake -c {number of threads} -p -s SortGrass_unitigs
 
 # the binned sequences as well as a sequence statistics file are store in folder binned_seq in sort_grass
 # A.fast[aq], B.fast[aq] and U.fast[aq] represent hap1, hap2 and unassigned reads or unitigs, respectively
