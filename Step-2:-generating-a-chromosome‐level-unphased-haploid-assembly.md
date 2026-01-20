@@ -61,6 +61,8 @@ The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is dedupl
 
 * To run Tritex pipeline, please see the code here, https://github.com/Yutang-ETH/Kyuss-v2.0/tree/main/tritex. For more details, please see Tritex's tutorial, https://tritexassembly.bitbucket.io/    
 
+* It is definitely OK to try other scaffolding pipelines, such as HapHic, https://github.com/zengxiaofei/HapHiC, and yahs, https://github.com/c-zhou/yahs    
+
 * To build the Hi-C contact map with JuiceGrass, please follow the below steps:
 
     ```    
