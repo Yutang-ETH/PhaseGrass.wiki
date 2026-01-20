@@ -45,6 +45,16 @@ The PurgeGrass_spec_file.txt does not install MCScanX. To install MCScanX you ne
     ./PurgeGrass.sh -a path/asm.fasta -b path/busco.table -f path/asm.fasta.fai -g path/transcript.fasta -m path/MCScanX -p path/curated.contig_associations.log -s path/PhaseGrass/PurgeGrass/scripts -t 24
 
     # for more details of PurgeGrass.sh, please see the help page, ./PurgeGrass.sh -h
+    options:
+   [ -a | --assembly          required, path to the fasta assembly you want to purge ]
+   [ -b | --busco             required, path to the busco table ]
+   [ -f | --fai               required, path to the fai index of the assembly ]
+   [ -g | --gene              required, path to a fasta transcript/cds input, the genes used to construct micro-synteny ]
+   [ -m | --mcscanx           required, path to mcscanx program ] 
+   [ -p | --PurgeHaplotig]    required, path to the Purge Haplotig curated.contig_associations.log ]
+   [ -s | --scripts           required, path to the folder with scripts of the PurgeGrass pipeline ]
+   [ -t | --thread            optional, number of threads, default 4, for each multi-thread step in the PurgeGrass pipeline ]
+   [ -h | --help              show usage and exit ]
     ```
    
 The final output of PurgeGrass.sh is final_primary_with_trim.fa, which is deduplicated haploid primary assembly.
